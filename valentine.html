@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>情人节特别祝福</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        love: {
+                            50: '#FFF5F7',
+                            100: '#FFE1E6',
+                            200: '#FFC7D1',
+                            300: '#FFA8B9',
+                            400: '#FF7A96',
+                            500: '#FF4B72',
+                            600: '#FF1D4E',
+                            700: '#E60038',
+                            800: '#C4002E',
+                            900: '#A80027',
+                        }
+                    },
+                    fontFamily: {
+                        romantic: ['Georgia', 'Cambria', 'serif'],
+                    },
+                },
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            }
+            .text-shadow-lg {
+                text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+            }
+            .animate-float {
+                animation: float 3s ease-in-out infinite;
+            }
+            .animate-pulse-slow {
+                animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+            }
+            .animate-heartbeat {
+                animation: heartbeat 1.5s ease-in-out infinite;
+            }
+            .particle-text {
+                position: relative;
+                display: inline-block;
+            }
+            .particle-text span {
+                opacity: 0;
+                display: inline-block;
+                margin: 0 2px;
+                background: linear-gradient(135deg, #FF4B72, #FF7A96, #FFA8B9);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+                font-weight: bold;
+                text-shadow: none;
+                filter: drop-shadow(0 2px 4px rgba(255, 75, 114, 0.3));
+            }
+            .particle-text span.visible {
+                opacity: 1;
+                animation: particleIn 0.3s ease-out forwards;
+            }
+            .particle-text span.wave-active {
+                animation: waveEffect 2s ease-in-out infinite;
+            }
+            @keyframes waveEffect {
+                0%, 100% {
+                    transform: translateY(0) rotate(0deg);
+                }
+                25% {
+                    transform: translateY(-3px) rotate(2deg);
+                }
+                50% {
+                    transform: translateY(0) rotate(0deg);
+                }
+                75% {
+                    transform: translateY(3px) rotate(-2deg);
+                }
+            }
+            .giant-heart {
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                pointer-events: none;
+                z-index: 9999;
+                opacity: 0;
+                animation: giantHeartGrow 4s ease-in-out forwards;
+            }
+            .giant-heart i {
+                font-size: 200px;
+                color: #FF4B72;
+                text-shadow: 0 0 50px #FF4B72, 0 0 100px #FF7A96, 0 0 150px #FFA8B9;
+                animation: giantHeartPulse 1s ease-in-out infinite;
+            }
+            @keyframes giantHeartGrow {
+                0% {
+                    opacity: 0;
+                    transform: translate(-50%, -50%) scale(0);
+                }
+                20% {
+                    opacity: 1;
+                    transform: translate(-50%, -50%) scale(0.5);
+                }
+                100% {
+                    opacity: 0;
+                    transform: translate(-50%, -50%) scale(2);
+                }
+            }
+            @keyframes giantHeartPulse {
+                0%, 100% {
+                    transform: scale(1);
+                }
+                50% {
+                    transform: scale(1.1);
+                }
+            }
+            .heart-particle {
+                position: fixed;
+                pointer-events: none;
+                z-index: 9998;
+                width: 8px;
+                height: 8px;
+                border-radius: 50%;
+                opacity: 0;
+                animation: heartParticleIn 0.5s ease-out forwards;
+            }
+            @keyframes heartParticleIn {
+                0% {
+                    opacity: 0;
+                    transform: scale(0);
+                }
+                100% {
+                    opacity: 1;
+                    transform: scale(1);
+                }
+            }
+            .click-heart {
+                position: absolute;
+                pointer-events: none;
+                font-size: 24px;
+                color: #FF4B72;
+                animation: clickHeart 1s ease-out forwards;
+            }
+            @keyframes float {
+                0%, 100% {
+                    transform: translateY(0);
+                }
+                50% {
+                    transform: translateY(-10px);
+                }
+            }
+            @keyframes heartbeat {
+                0%, 100% {
+                    transform: scale(1);
+                }
+                14% {
+                    transform: scale(1.1);
+                }
+                28% {
+                    transform: scale(1);
+                }
+                42% {
+                    transform: scale(1.1);
+                }
+                70% {
+                    transform: scale(1);
+                }
+            }
+            @keyframes particleIn {
+                0% {
+                    opacity: 0;
+                    transform: translateY(20px) scale(0.5);
+                }
+                100% {
+                    opacity: 1;
+                    transform: translateY(0) scale(1);
+                }
+            }
+            @keyframes clickHeart {
+                0% {
+                    opacity: 1;
+                    transform: scale(0);
+                }
+                50% {
+                    opacity: 0.8;
+                    transform: scale(1.2);
+                }
+                100% {
+                    opacity: 0;
+                    transform: scale(2);
+                }
+            }
+            .firework {
+                position: absolute;
+                pointer-events: none;
+                z-index: 1000;
+            }
+            .firework-particle {
+                position: absolute;
+                width: 8px;
+                height: 8px;
+                border-radius: 50%;
+                animation: fireworkParticle 1.5s ease-out forwards;
+            }
+            @keyframes fireworkParticle {
+                0% {
+                    opacity: 1;
+                    transform: translate(0, 0) scale(1);
+                }
+                100% {
+                    opacity: 0;
+                    transform: translate(var(--tx), var(--ty)) scale(0);
+                }
+            }
+        }
+    </style>
+</head>
+<body class="bg-love-50 min-h-screen flex flex-col cursor-pointer">
+    <!-- 粒子容器 -->
+    <div id="particles-js" class="fixed inset-0 z-0"></div>
+
+    <!-- 背景音乐 -->
+    <audio id="bgMusic" loop>        <source src="蓝白.mp3" type="audio/mpeg">
+        您的浏览器不支持音频元素。
+    </audio>
+
+    <!-- 音乐控制按钮 -->
+    <div class="fixed top-4 right-4 z-50">
+        <button id="musicControl" class="bg-white bg-opacity-80 p-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300">
+            <i class="fa fa-music text-love-600 text-xl"></i>
+        </button>
+    </div>
+
+    <!-- 页面内容 -->
+    <div class="flex-grow flex flex-col items-center justify-center px-4 py-16 relative z-10">
+        <!-- 装饰性爱心 -->
+        <div class="absolute top-10 left-10 animate-float">
+            <i class="fa fa-heart text-love-400 text-2xl"></i>
+        </div>
+        <div class="absolute top-20 right-10 animate-float" style="animation-delay: 0.5s;">
+            <i class="fa fa-heart text-love-500 text-xl"></i>
+        </div>
+        <div class="absolute bottom-10 left-20 animate-float" style="animation-delay: 1s;">
+            <i class="fa fa-heart text-love-300 text-lg"></i>
+        </div>
+        <div class="absolute bottom-20 right-20 animate-float" style="animation-delay: 1.5s;">
+            <i class="fa fa-heart text-love-600 text-lg"></i>
+        </div>
+
+        <!-- 主标题 -->
+        <div class="text-center mb-12">
+            <h1 class="text-5xl md:text-7xl font-romantic font-bold mb-4 animate-pulse-slow particle-text" id="mainTitle" style="background: linear-gradient(135deg, #FF1D4E, #FF4B72, #FF7A96); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; filter: drop-shadow(0 4px 8px rgba(255, 29, 78, 0.4));">
+                我爱你
+            </h1>
+            <div class="flex justify-center items-center space-x-4">
+                <div class="h-1 w-20 bg-love-300 rounded-full"></div>
+                <i class="fa fa-heart text-love-500 animate-heartbeat text-2xl"></i>
+                <div class="h-1 w-20 bg-love-300 rounded-full"></div>
+            </div>
+        </div>
+
+        <!-- 卡片 -->
+        <div class="bg-white rounded-3xl shadow-2xl p-8 md:p-12 max-w-3xl w-full transform transition-all duration-500 hover:shadow-3xl">
+            <!-- 卡片内容 -->
+            <div class="text-center">
+                <!-- 副标题 -->
+                <h2 class="text-2xl md:text-3xl font-romantic mb-6 particle-text" id="subtitle" style="background: linear-gradient(135deg, #FF4B72, #FF7A96, #FFA8B9); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; filter: drop-shadow(0 2px 6px rgba(255, 75, 114, 0.3));">
+                    致我最亲爱的女朋友
+                </h2>
+                
+                <!-- 情书内容 -->
+                <div class="text-lg md:text-xl leading-relaxed space-y-4 mb-8 font-romantic" style="background: linear-gradient(135deg, #FF4B72, #FF7A96, #FFA8B9); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; filter: drop-shadow(0 2px 4px rgba(255, 75, 114, 0.2));">
+                    <p class="particle-text" id="para1">亲爱的，</p>
+                    <p class="particle-text" id="para2">在这个特别的情人节，我想对你说...</p>
+                    <p class="particle-text" id="para3">你是我生命中最美好的相遇，</p>
+                    <p class="particle-text" id="para4">每一个和你在一起的瞬间都让我感到无比幸福。</p>
+                    <p class="particle-text" id="para5">你的笑容是我每天最期待的阳光，</p>
+                    <p class="particle-text" id="para6">你的声音是我最想听到的旋律。</p>
+                    <p class="particle-text" id="para7">无论未来的路有多远，</p>
+                    <p class="particle-text" id="para8">我都希望能和你一起走过每一个春夏秋冬。</p>
+                    <p class="particle-text" id="para9">我爱你，不仅是今天，而是每一天。</p>
+                </div>
+                
+                <!-- 签名 -->
+                <div class="text-right font-romantic text-xl" style="background: linear-gradient(135deg, #FF4B72, #FF7A96, #FFA8B9); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; filter: drop-shadow(0 2px 4px rgba(255, 75, 114, 0.3));">
+                    <p class="particle-text" id="signature">永远爱你的人</p>
+                    <p class="text-sm mt-1" style="background: linear-gradient(135deg, #FF7A96, #FFA8B9); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">2026年情人节</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部装饰 -->
+        <div class="mt-16 flex space-x-2">
+            <i class="fa fa-heart text-love-400"></i>
+            <i class="fa fa-heart text-love-500"></i>
+            <i class="fa fa-heart text-love-600"></i>
+            <i class="fa fa-heart text-love-500"></i>
+            <i class="fa fa-heart text-love-400"></i>
+        </div>
+    </div>
+
+    <script>
+        // 初始化粒子特效
+        particlesJS('particles-js', {
+            "particles": {
+                "number": {
+                    "value": 80,
+                    "density": {
+                        "enable": true,
+                        "value_area": 800
+                    }
+                },
+                "color": {
+                    "value": "#FF4B72"
+                },
+                "shape": {
+                    "type": "circle",
+                    "stroke": {
+                        "width": 0,
+                        "color": "#000000"
+                    },
+                    "polygon": {
+                        "nb_sides": 5
+                    },
+                    "image": {
+                        "src": "img/github.svg",
+                        "width": 100,
+                        "height": 100
+                    }
+                },
+                "opacity": {
+                    "value": 0.5,
+                    "random": false,
+                    "anim": {
+                        "enable": false,
+                        "speed": 1,
+                        "opacity_min": 0.1,
+                        "sync": false
+                    }
+                },
+                "size": {
+                    "value": 3,
+                    "random": true,
+                    "anim": {
+                        "enable": false,
+                        "speed": 40,
+                        "size_min": 0.1,
+                        "sync": false
+                    }
+                },
+                "line_linked": {
+                    "enable": true,
+                    "distance": 150,
+                    "color": "#FF4B72",
+                    "opacity": 0.4,
+                    "width": 1
+                },
+                "move": {
+                    "enable": true,
+                    "speed": 6,
+                    "direction": "none",
+                    "random": false,
+                    "straight": false,
+                    "out_mode": "out",
+                    "attract": {
+                        "enable": false,
+                        "rotateX": 600,
+                        "rotateY": 1200
+                    }
+                }
+            },
+            "interactivity": {
+                "detect_on": "canvas",
+                "events": {
+                    "onhover": {
+                        "enable": true,
+                        "mode": "grab"
+                    },
+                    "onclick": {
+                        "enable": true,
+                        "mode": "push"
+                    },
+                    "resize": true
+                },
+                "modes": {
+                    "grab": {
+                        "distance": 140,
+                        "line_linked": {
+                            "opacity": 1
+                        }
+                    },
+                    "bubble": {
+                        "distance": 400,
+                        "size": 40,
+                        "duration": 2,
+                        "opacity": 8,
+                        "speed": 3
+                    },
+                    "repulse": {
+                        "distance": 200,
+                        "duration": 0.4
+                    },
+                    "push": {
+                        "particles_nb": 4
+                    },
+                    "remove": {
+                        "particles_nb": 2
+                    }
+                }
+            },
+            "retina_detect": true
+        });
+
+        // 文字粒子效果
+        function createParticleText(elementId, delay = 0) {
+            const element = document.getElementById(elementId);
+            if (!element) return;
+            
+            const text = element.textContent;
+            element.textContent = '';
+            
+            for (let i = 0; i < text.length; i++) {
+                const span = document.createElement('span');
+                span.textContent = text[i];
+                element.appendChild(span);
+                
+                // 延迟显示每个文字
+                setTimeout(() => {
+                    span.classList.add('visible');
+                }, delay + i * 100);
+            }
+        }
+
+        // 应用文字粒子效果
+        function applyParticleTextEffects() {
+            const elements = ['mainTitle', 'subtitle', 'para1', 'para2', 'para3', 'para4', 'para5', 'para6', 'para7', 'para8', 'para9', 'signature'];
+            let delay = 0;
+            
+            elements.forEach(id => {
+                createParticleText(id, delay);
+                // 计算每个元素的延迟时间
+                const element = document.getElementById(id);
+                if (element) {
+                    delay += element.textContent.length * 100 + 500; // 每个文字100ms，每个元素之间延迟500ms
+                }
+            });
+        }
+
+        // 慢慢变大的爱心粒子特效
+        function createGiantHeart() {
+            const centerX = window.innerWidth / 2;
+            const centerY = window.innerHeight / 2;
+            const scale = 10;
+            const particleCount = 100;
+            const colors = ['#FF4B72', '#FF7A96', '#FFA8B9', '#FFC7D1', '#FFE1E6'];
+            
+            // 创建心形粒子
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'heart-particle';
+                
+                // 随机颜色
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.backgroundColor = color;
+                particle.style.boxShadow = `0 0 10px ${color}`;
+                
+                // 计算心形位置
+                const t = (i / particleCount) * Math.PI * 2;
+                const x = 16 * Math.pow(Math.sin(t), 3) * scale;
+                const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * scale;
+                
+                // 初始位置在中心
+                particle.style.left = `${centerX}px`;
+                particle.style.top = `${centerY}px`;
+                
+                document.body.appendChild(particle);
+                
+                // 延迟移动到心形位置
+                setTimeout(() => {
+                    particle.style.transition = 'all 2s ease-in-out';
+                    particle.style.left = `${centerX + x}px`;
+                    particle.style.top = `${centerY + y}px`;
+                }, i * 20);
+            }
+            
+            // 延迟创建巨大的爱心图标
+            setTimeout(() => {
+                const giantHeart = document.createElement('div');
+                giantHeart.className = 'giant-heart';
+                giantHeart.innerHTML = '<i class="fa fa-heart"></i>';
+                document.body.appendChild(giantHeart);
+                
+                // 动画结束后移除所有元素
+                setTimeout(() => {
+                    giantHeart.remove();
+                    const particles = document.querySelectorAll('.heart-particle');
+                    particles.forEach(p => p.remove());
+                }, 4000);
+            }, 2000);
+        }
+
+        // 检查所有文字是否显示完成
+        function checkAllTextDisplayed() {
+            const elements = ['mainTitle', 'subtitle', 'para1', 'para2', 'para3', 'para4', 'para5', 'para6', 'para7', 'para8', 'para9', 'signature'];
+            let totalDelay = 0;
+            
+            elements.forEach(id => {
+                const element = document.getElementById(id);
+                if (element) {
+                    totalDelay += element.textContent.length * 100 + 500;
+                }
+            });
+            
+            // 在最后一个文字显示完成后，延迟1秒显示慢慢变大的爱心
+            setTimeout(() => {
+                createGiantHeart();
+            }, totalDelay + 1000);
+            
+            // 在最后一个文字显示完成后，为所有文字添加水波纹效果
+            setTimeout(() => {
+                elements.forEach(id => {
+                    const element = document.getElementById(id);
+                    if (element) {
+                        const spans = element.querySelectorAll('span');
+                        spans.forEach((span, index) => {
+                            setTimeout(() => {
+                                span.classList.add('wave-active');
+                            }, index * 50);
+                        });
+                    }
+                });
+            }, totalDelay);
+        }
+
+        // 点击爱心特效
+        function createClickHeart(x, y) {
+            const heart = document.createElement('div');
+            heart.className = 'click-heart';
+            heart.innerHTML = '<i class="fa fa-heart"></i>';
+            heart.style.left = `${x}px`;
+            heart.style.top = `${y}px`;
+            document.body.appendChild(heart);
+            
+            // 动画结束后移除元素
+            setTimeout(() => {
+                heart.remove();
+            }, 1000);
+        }
+
+        // 爱心烟花特效
+        function createHeartFirework(x, y) {
+            const firework = document.createElement('div');
+            firework.className = 'firework';
+            firework.style.left = `${x}px`;
+            firework.style.top = `${y}px`;
+            document.body.appendChild(firework);
+
+            // 创建多个爱心粒子
+            const particleCount = 20;
+            const colors = ['#FF4B72', '#FF7A96', '#FFA8B9', '#FFC7D1', '#FFE1E6'];
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'firework-particle';
+                
+                // 随机颜色
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.backgroundColor = color;
+                particle.style.boxShadow = `0 0 10px ${color}`;
+                
+                // 计算爆炸方向
+                const angle = (i / particleCount) * Math.PI * 2;
+                const distance = 100 + Math.random() * 50;
+                const tx = Math.cos(angle) * distance;
+                const ty = Math.sin(angle) * distance;
+                
+                particle.style.setProperty('--tx', `${tx}px`);
+                particle.style.setProperty('--ty', `${ty}px`);
+                
+                firework.appendChild(particle);
+            }
+
+            // 动画结束后移除元素
+            setTimeout(() => {
+                firework.remove();
+            }, 1500);
+        }
+
+        // 音乐控制
+        const bgMusic = document.getElementById('bgMusic');
+        const musicControl = document.getElementById('musicControl');
+        let isPlaying = false;
+        let hasInteracted = false;
+
+        musicControl.addEventListener('click', function(e) {
+            e.stopPropagation(); // 防止触发点击爱心特效
+            if (isPlaying) {
+                bgMusic.pause();
+                musicControl.innerHTML = '<i class="fa fa-music text-love-600 text-xl"></i>';
+            } else {
+                bgMusic.play();
+                musicControl.innerHTML = '<i class="fa fa-pause text-love-600 text-xl"></i>';
+            }
+            isPlaying = !isPlaying;
+        });
+
+        // 页面加载时自动播放音乐
+        window.addEventListener('load', function() {
+            // 尝试自动播放音乐
+            bgMusic.play().catch(function(e) {
+                console.log('自动播放被阻止，需要用户交互后播放');
+            });
+            
+            // 应用文字粒子效果
+            applyParticleTextEffects();
+            
+            // 检查所有文字是否显示完成，完成后显示慢慢变大的爱心
+            checkAllTextDisplayed();
+            
+            // 页面加载后延迟1秒创建爱心烟花
+            setTimeout(() => {
+                const x = window.innerWidth / 2;
+                const y = window.innerHeight / 3;
+                createHeartFirework(x, y);
+            }, 1000);
+            
+            // 定期自动生成爱心烟花（每3秒）
+            setInterval(() => {
+                const x = Math.random() * window.innerWidth;
+                const y = Math.random() * window.innerHeight * 0.6;
+                createHeartFirework(x, y);
+            }, 3000);
+        });
+
+        // 点击页面任意位置时播放音乐（如果还没播放）和创建爱心特效
+        document.addEventListener('click', function(e) {
+            // 防止点击音乐控制按钮时触发
+            if (e.target.closest('#musicControl')) return;
+            
+            // 强制播放音乐
+            if (!isPlaying) {
+                bgMusic.play().then(() => {
+                    isPlaying = true;
+                    musicControl.innerHTML = '<i class="fa fa-pause text-love-600 text-xl"></i>';
+                    hasInteracted = true;
+                }).catch(function(e) {
+                    console.log('播放被阻止');
+                });
+            }
+            
+            // 创建点击爱心特效
+            createClickHeart(e.clientX, e.clientY);
+            
+            // 创建爱心烟花特效
+            createHeartFirework(e.clientX, e.clientY);
+        });
+
+        // 卡片悬停效果
+        const card = document.querySelector('.rounded-3xl');
+        card.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-10px)';
+        });
+        card.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0)';
+        });
+    </script>
+</body>
+</html>
